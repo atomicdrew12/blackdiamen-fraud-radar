@@ -110,3 +110,11 @@ for t in threats:
     print("   ", t["title"])
     print("   ", t["link"])
     print()
+
+import csv
+with open("threats.csv", "w", newline="") as f:
+    fields = ["score", "type", "source", "title", "link", "date"]
+    writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+    writer.writeheader()
+    writer.writerows(threats)
+print("Saved", len(threats), "threats to threats.csv")
